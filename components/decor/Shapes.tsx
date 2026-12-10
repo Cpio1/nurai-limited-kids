@@ -109,16 +109,3 @@ export function Heart({ className, style, color = "#ff8fab" }: SvgProps & { colo
     </svg>
   );
 }
-
-/** Мягкое пятно для фона карточек и иллюстраций. */
-export function Blob({ className, style, color = "#fff5d1" }: SvgProps & { color?: string }) {
-  return (
-    <svg viewBox="0 0 200 200" className={className} style={style} aria-hidden="true" focusable="false">
-      <path
-        d="M44.7 -58.5C57.5 -50.6 67 -37.3 71.6 -22.3 76.2 -7.3 75.9 9.4 69.7 23.4 63.5 37.4 51.4 48.7 37.6 57.2 23.8 65.7 8.3 71.4 -7.5 72.1 -23.3 72.8 -39.4 68.5 -51.6 58.8 -63.8 49.1 -72.1 34 -74.9 18.1 -77.7 2.2 -75 -14.5 -67.6 -28.5 -60.2 -42.5 -48.1 -53.8 -34.6 -61.4 -21.1 -69 -6.1 -72.9 7.7 -71.3 21.5 -69.7 31.9 -66.4 44.7 -58.5Z"
-        transform="translate(100 100)"
-        fill={color}
-      />
-    </svg>
-  );
-}

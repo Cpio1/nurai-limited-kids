@@ -7,7 +7,6 @@
  *   main-page2.*  — «О нас»
  *   food.*        — «Питание»
  *   logo.*        — логотип (если файла нет, показывается встроенный SVG-знак)
- *   clubs/*       — фото кружков: robotics.*, pottery.*
  *   gallery/*     — галерея (main-page и main-page2 в галерею не попадают, чтобы не было повторов)
  *
  * Поддерживаются PNG, JPG, JPEG, WebP, AVIF; регистр расширения не важен.
@@ -84,24 +83,19 @@ await mkdir(path.join(PUBLIC, OPT_DIR), { recursive: true });
 
 const rootImages = await listPhotos("images");
 const galleryImages = await listPhotos("images/gallery");
-const clubImages = await listPhotos("images/clubs");
 // Сначала public/images, затем подпапки: так файл в корне имеет приоритет.
-const searchable = [...rootImages, ...galleryImages, ...clubImages];
+const searchable = [...rootImages, ...galleryImages];
 const pick = (base) => searchable.find((p) => p.base === base);
 
 const mainEntry = pick("main-page");
 const aboutEntry = pick("main-page2");
 const sectionEntries = new Set([mainEntry, aboutEntry, pick("food"), pick("logo")].filter(Boolean));
 
-const clubs = {};
-for (const entry of clubImages) clubs[entry.base] = await describe(entry);
-
 const result = {
   main: await describe(mainEntry),
   about: await describe(aboutEntry),
   food: await describe(pick("food")),
   logo: await describe(pick("logo"), { keepOriginal: true }),
-  clubs,
   gallery: (await Promise.all(galleryImages.filter((e) => !sectionEntries.has(e)).map((e) => describe(e)))).filter(Boolean),
 };
 

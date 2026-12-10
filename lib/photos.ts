@@ -25,7 +25,6 @@ type Generated = {
   about: Photo | null;
   food: Photo | null;
   logo: Photo | null;
-  clubs: Record<string, Photo | null>;
   gallery: Photo[];
 };
 
@@ -51,5 +50,4 @@ export const mainPhoto = withBase(data.main);
 export const aboutPhoto = withBase(data.about);
 export const foodPhoto = withBase(data.food);
 export const logoPhoto = withBase(data.logo);
-export const clubPhoto = (id: string) => withBase(data.clubs[id]);
 export const galleryPhotos: Photo[] = data.gallery.map((p) => withBase(p)!);

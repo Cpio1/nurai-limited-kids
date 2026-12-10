@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  // Не создавать служебный AGENTS.md при запуске dev-сервера.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,

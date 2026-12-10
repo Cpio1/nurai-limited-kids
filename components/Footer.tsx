@@ -31,7 +31,7 @@ export function Footer() {
       <div className="container-page grid gap-10 pt-8 pb-10 sm:pt-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.1fr] lg:gap-12">
         <div>
           <div className="flex items-center gap-3">
-            <LogoMark className="size-12" />
+            <LogoMark className="size-12" lazy />
             <p className="leading-tight">
               <span className="block text-xs font-extrabold tracking-[0.08em] text-sky-light uppercase">
                 {t.common.label}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Bot, CalendarHeart, Heart, Languages, ShieldCheck, Sprout, Users, Utensils } from "lucide-react";
+import { CalendarHeart, Heart, Languages, ShieldCheck, Sparkles, Sprout, Users, Utensils } from "lucide-react";
 import { whatsappLink } from "@/lib/contacts";
 import { mainPhoto } from "@/lib/photos";
 import { scrollToSection } from "@/lib/scroll";
@@ -15,7 +15,7 @@ const FACT_STYLES = [
   { icon: Users, tone: "bg-sky-soft text-sky-deep" },
   { icon: Utensils, tone: "bg-peach-soft text-peach-deep" },
   { icon: Languages, tone: "bg-sun-soft text-sun-deep" },
-  { icon: Bot, tone: "bg-leaf-soft text-leaf-deep" },
+  { icon: Sparkles, tone: "bg-leaf-soft text-leaf-deep" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;

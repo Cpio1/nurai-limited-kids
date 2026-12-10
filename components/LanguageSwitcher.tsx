@@ -33,7 +33,9 @@ export function LanguageSwitcher({ id = "header", className = "" }: { id?: strin
                 transition={{ type: "spring", stiffness: 500, damping: 34 }}
               />
             )}
-            <span className="sr-only">{NAMES[l]} </span>
+            {/* Невидимая подпись для экранных дикторов. Системный шрифт — чтобы на русской версии
+                из-за букв «Қ» в слове «Қазақша» браузер не скачивал казахский набор Nunito. */}
+            <span className="sr-only font-[system-ui]">{NAMES[l]} </span>
             <span aria-hidden="true">{LABELS[l]}</span>
           </button>
         );

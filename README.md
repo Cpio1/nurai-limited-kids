@@ -17,10 +17,14 @@ npm run build   # статический сайт в out/
 | `public/images/main-page2.jpg` | «О нас» |
 | `public/images/food.jpg` | «Питание» |
 | `public/images/logo.png` | Логотип в шапке и подвале |
-| `public/images/clubs/robotics.jpg`, `pottery.jpg` | Карточки кружков |
 | `public/images/gallery/*` | Галерея (с просмотром во весь экран) |
 
 Пока фото нет, показываются иллюстрации и аккуратные заглушки. Сгенерированных фотографий детей на сайте нет.
+
+## Кружки и дополнительные занятия
+Тексты — `lib/translations.ts` (`clubs.clubs` и `clubs.extra`), оформление карточек — `components/Clubs.tsx`.
+Иллюстрации карточек — [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT License),
+файлы в `public/images/illustrations/`, лицензия рядом: `LICENSE-fluent-emoji.txt`.
 
 ## Документы
 Впишите ссылки (Google Drive, Облако Mail.ru и т.п.) в `lib/documents.ts`: заглушка сменится карточками.

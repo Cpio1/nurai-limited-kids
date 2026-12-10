@@ -1,9 +1,17 @@
-/node_modules
-/.next/
-/out/
-.DS_Store
+# зависимости и кэш — не загружаются в GitHub
+node_modules/
+.next/
+out/
+.vercel/
 *.tsbuildinfo
 next-env.d.ts
+
+# оптимизированные копии фото создаются заново при каждой сборке (scripts/detect-photos.mjs)
+public/images/optimized/
+
+# секреты и окружение
 .env*
-.vercel
+
+# системные файлы и логи
+.DS_Store
 npm-debug.log*

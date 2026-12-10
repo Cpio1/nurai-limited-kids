@@ -1,10 +1,23 @@
 import { logoPhoto } from "@/lib/photos";
 
-/** Знак «Солнышко» + название. Если в public/images положить logo.png — покажется он. */
-export function LogoMark({ className = "size-11" }: { className?: string }) {
+/**
+ * Знак «Солнышко» + название. Если в public/images положить logo.png — покажется он.
+ * lazy — для копий ниже первого экрана (подвал).
+ */
+export function LogoMark({ className = "size-11", lazy = false }: { className?: string; lazy?: boolean }) {
   if (logoPhoto) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={logoPhoto.src} alt="" width={logoPhoto.width} height={logoPhoto.height} className={`${className} object-contain`} />;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={logoPhoto.src}
+        alt=""
+        width={logoPhoto.width}
+        height={logoPhoto.height}
+        loading={lazy ? "lazy" : "eager"}
+        decoding="async"
+        className={`${className} object-contain`}
+      />
+    );
   }
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
