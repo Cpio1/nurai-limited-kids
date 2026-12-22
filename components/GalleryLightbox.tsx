@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Photo } from "@/lib/photos";
 import { useLanguage } from "./LanguageProvider";
 
@@ -19,6 +20,9 @@ export function GalleryLightbox({ photos, index, onChange }: Props) {
   const touchX = useRef<number | null>(null);
   const open = index !== null;
   const total = photos.length;
+  // Портал в body: предки с transform (анимации появления) не ломают position: fixed.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const step = useCallback((dir: 1 | -1) => index !== null && onChange((index + dir + total) % total), [index, total, onChange]);
   const close = useCallback(() => onChange(null), [onChange]);
@@ -48,15 +52,17 @@ export function GalleryLightbox({ photos, index, onChange }: Props) {
   }, [open, close, step]);
 
   const photo = index !== null ? photos[index] : null;
+  const caption = photo && index !== null ? (t.photos[photo.id] ?? t.gallery.photoAlt(index + 1)) : "";
 
-  return (
+  if (!mounted) return null;
+  return createPortal(
     <AnimatePresence>
       {photo && index !== null && (
         <motion.div
           key="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={t.gallery.photoAlt(index + 1)}
+          aria-label={caption}
           className="fixed inset-0 z-[70] flex flex-col bg-[#10223a]/92 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -89,7 +95,9 @@ export function GalleryLightbox({ photos, index, onChange }: Props) {
             <motion.img
               key={photo.src}
               src={photo.src}
-              alt={t.gallery.photoAlt(index + 1)}
+              srcSet={photo.srcSet || undefined}
+              sizes="100vw"
+              alt={caption}
               width={photo.width}
               height={photo.height}
               initial={{ opacity: 0, scale: 0.97 }}
@@ -104,9 +112,15 @@ export function GalleryLightbox({ photos, index, onChange }: Props) {
               </>
             )}
           </div>
+          {t.photos[photo.id] && (
+            <p className="mx-auto -mt-3 mb-4 max-w-[min(42rem,calc(100%-1.5rem))] shrink-0 rounded-full bg-white/15 px-4 py-2 text-center text-sm leading-snug font-bold text-white sm:-mt-6 sm:mb-6 sm:text-[15px]">
+              {caption}
+            </p>
+          )}
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
 

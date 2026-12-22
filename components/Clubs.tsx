@@ -1,11 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpenCheck, ChevronLeft, ChevronRight, Palette, Sparkles, Sun as SunIcon } from "lucide-react";
+import { BookOpenCheck, ChevronLeft, ChevronRight, Expand, Palette, Sparkles, Sun as SunIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
+import { clubPhotos, type Photo } from "@/lib/photos";
 import { Cloud, Flower, Heart, Sparkle, Star } from "./decor/Shapes";
 import { useLanguage } from "./LanguageProvider";
+import { GalleryLightbox } from "./GalleryLightbox";
+import { PhotoImg, PhotoStrip, usePhotoAlt } from "./PhotoStrip";
 import { Reveal } from "./Reveal";
 
 /**
@@ -123,6 +126,7 @@ export function Clubs() {
             title={t.clubs.clubsTitle}
             icon={<Palette className="size-4" strokeWidth={2.6} aria-hidden="true" />}
             items={t.clubs.clubs}
+            photos={clubPhotos[0] ?? []}
             panel="bg-sun-soft/80 ring-sun/30"
             chip="bg-sun text-ink"
             decor={<Star className="absolute -top-2 right-6 hidden size-6 animate-twinkle md:block" color="#ffb07a" />}
@@ -131,13 +135,16 @@ export function Clubs() {
             title={t.clubs.extraTitle}
             icon={<BookOpenCheck className="size-4" strokeWidth={2.6} aria-hidden="true" />}
             items={t.clubs.extra}
+            photos={clubPhotos[1] ?? []}
             panel="bg-sky-soft/90 ring-sky/30"
             chip="bg-sky-deep text-white"
             decor={<Sparkle className="absolute -top-2 right-10 hidden size-6 animate-twinkle md:block [animation-delay:.8s]" color="#ffc93c" />}
           />
         </div>
 
-        <Reveal delay={0.1} className="relative mx-auto mt-3 max-w-5xl lg:mt-4 short:mt-3 mshort:mt-2.5">
+        {/* Фото кружков: на телефоне они внутри слайдеров, от md — в одной строке с подписью (раздел не становится выше) */}
+        <div className="relative mx-auto mt-3 max-w-5xl md:flex md:items-center md:gap-5 lg:mt-4 short:mt-3 mshort:mt-2.5">
+        <Reveal delay={0.1} className="relative md:min-w-0 md:flex-1">
           <p className="flex items-start gap-3 rounded-[1.5rem_2.5rem_1.5rem_2.5rem] bg-gradient-to-r from-sun-soft via-white to-peach-soft px-4 py-2.5 text-[13.5px] leading-snug font-semibold mshort:py-2 mshort:text-[13px] mshort:leading-[1.35] text-ink shadow-soft ring-1 ring-sun/40 sm:items-center sm:px-6 sm:text-[15px]">
             <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-sun text-ink shadow-[0_2px_0_#e0a40f] sm:mt-0 sm:size-9 mshort:hidden">
               <SunIcon className="size-4 sm:size-5" strokeWidth={2.6} aria-hidden="true" />
@@ -145,6 +152,8 @@ export function Clubs() {
             {t.clubs.note}
           </p>
         </Reveal>
+        <PhotoStrip photos={clubPhotos.flat()} bleed={false} className="hidden shrink-0 md:block" height="h-[clamp(88px,13svh,130px)]" />
+        </div>
       </div>
     </section>
   );
@@ -158,6 +167,7 @@ function Block({
   title,
   icon,
   items,
+  photos,
   panel,
   chip,
   decor,
@@ -165,6 +175,7 @@ function Block({
   title: string;
   icon: React.ReactNode;
   items: Item[];
+  photos: Photo[];
   panel: string;
   chip: string;
   decor: React.ReactNode;
@@ -172,6 +183,9 @@ function Block({
   const { t } = useLanguage();
   const trackRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+  const alt = usePhotoAlt();
+  const total = items.length + photos.length;
 
   useEffect(() => {
     const track = trackRef.current;
@@ -222,7 +236,7 @@ function Block({
           <SlideButton label={t.clubs.prev} disabled={active === 0} onClick={() => goTo(active - 1)}>
             <ChevronLeft className="size-5" strokeWidth={2.8} aria-hidden="true" />
           </SlideButton>
-          <SlideButton label={t.clubs.next} disabled={active === items.length - 1} onClick={() => goTo(active + 1)}>
+          <SlideButton label={t.clubs.next} disabled={active === total - 1} onClick={() => goTo(active + 1)}>
             <ChevronRight className="size-5" strokeWidth={2.8} aria-hidden="true" />
           </SlideButton>
         </div>
@@ -235,12 +249,28 @@ function Block({
         {items.map((item, i) => (
           <Card key={item.id} item={item} index={i} />
         ))}
+        {photos.map((p, i) => (
+          <li key={p.id} className="w-[62%] max-w-[260px] shrink-0 snap-start md:hidden">
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-label={`${t.gallery.open}: ${alt(p, i + 1)}`}
+              className="group relative block h-full min-h-28 w-full overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-soft"
+            >
+              <PhotoImg photo={p} alt={alt(p, i + 1)} sizes="260px" className="absolute inset-0" />
+              <span className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-white/95 text-ink shadow-soft">
+                <Expand className="size-4" strokeWidth={2.6} aria-hidden="true" />
+              </span>
+            </button>
+          </li>
+        ))}
       </ul>
+      {photos.length > 0 && <GalleryLightbox photos={photos} index={open} onChange={setOpen} />}
 
       {/* Точки слайдера */}
       <div className="mt-1.5 flex justify-center gap-1.5 md:hidden mshort:hidden" aria-hidden="true">
-        {items.map((item, i) => (
-          <span key={item.id} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-5 bg-ink/70" : "w-1.5 bg-ink/20"}`} />
+        {[...items.map((item) => item.id), ...photos.map((p) => p.id)].map((id, i) => (
+          <span key={id} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-5 bg-ink/70" : "w-1.5 bg-ink/20"}`} />
         ))}
       </div>
     </Reveal>

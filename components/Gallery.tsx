@@ -6,6 +6,7 @@ import { galleryPhotos } from "@/lib/photos";
 import { Cloud, Flower, Heart, Star, Sun } from "./decor/Shapes";
 import { GalleryLightbox } from "./GalleryLightbox";
 import { useLanguage } from "./LanguageProvider";
+import { PhotoImg, usePhotoAlt } from "./PhotoStrip";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -20,6 +21,7 @@ export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
   const [limit, setLimit] = useState(INITIAL);
   const visible = galleryPhotos.slice(0, limit);
+  const alt = usePhotoAlt();
 
   return (
     <section id="gallery" aria-labelledby="gallery-title" className="section-pad relative isolate overflow-hidden bg-paper">
@@ -33,27 +35,16 @@ export function Gallery() {
 
         {galleryPhotos.length > 0 ? (
           <>
-            <ul className="grid grid-flow-dense auto-rows-[38vw] grid-cols-2 gap-2.5 sm:auto-rows-[200px] sm:gap-3 md:grid-cols-3 lg:auto-rows-[190px] lg:grid-cols-4 lg:gap-4">
+            <ul className="grid grid-flow-dense auto-rows-[38vw] grid-cols-2 gap-2.5 sm:auto-rows-[200px] sm:gap-3 md:grid-cols-3 lg:auto-rows-[clamp(150px,20svh,190px)] lg:grid-cols-4 lg:gap-4">
               {visible.map((p, i) => (
                 <Reveal as="li" key={p.src} delay={(i % 4) * 0.05} y={16} className={`relative ${tileClass(i)}`}>
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
-                    aria-label={`${t.gallery.open}: ${t.gallery.photoAlt(i + 1)}`}
+                    aria-label={`${t.gallery.open}: ${alt(p, i + 1)}`}
                     className="group relative block h-full w-full overflow-hidden rounded-[1.4rem] bg-sky-soft shadow-soft sm:rounded-[1.75rem]"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.thumb}
-                      srcSet={p.srcSet || undefined}
-                      sizes={i === 0 ? "(min-width: 1024px) 600px, 100vw" : "(min-width: 1024px) 300px, 50vw"}
-                      alt={t.gallery.photoAlt(i + 1)}
-                      width={p.width}
-                      height={p.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <PhotoImg photo={p} alt={alt(p, i + 1)} sizes={i === 0 ? "(min-width: 1024px) 600px, 100vw" : "(min-width: 1024px) 300px, 50vw"} />
                     <span className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     <span className="absolute right-3 bottom-3 grid size-10 scale-75 place-items-center rounded-full bg-white/95 text-ink opacity-0 shadow-lift transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
                       <Expand className="size-[18px]" strokeWidth={2.6} aria-hidden="true" />

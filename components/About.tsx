@@ -61,10 +61,12 @@ export function About() {
 
           <div>
             {aboutPhoto && (
-              <Reveal className="mb-5 overflow-hidden rounded-[2rem] border-[6px] border-white shadow-lift">
-                <div className="aspect-[16/10]">
-                  <Photo photo={aboutPhoto} alt={t.about.photoAlt} sizes="(min-width: 1024px) 540px, 92vw" />
+              <Reveal className="relative mb-5">
+                <div className="aspect-[16/10] overflow-hidden rounded-[2rem] border-[6px] border-white shadow-lift">
+                  <Photo photo={aboutPhoto} alt={t.photos[aboutPhoto.id] ?? t.about.photoAlt} position={aboutPhoto.focus} sizes="(min-width: 1024px) 540px, 92vw" />
                 </div>
+                {/* мультяшная наклейка-радуга на уголке фото */}
+                <Rainbow aria-hidden="true" className="pointer-events-none absolute -right-3 -bottom-4 w-24 drop-shadow-[0_6px_10px_rgb(29_103_159/0.2)] sm:w-28" />
               </Reveal>
             )}
             {/* Цифры */}

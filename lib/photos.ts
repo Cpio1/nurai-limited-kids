@@ -1,15 +1,16 @@
 import generated from "./photos.generated.json";
 import { BASE_PATH } from "./asset";
+import { PHOTO_FOCUS, PLACEMENT } from "./photo-placement";
 
 /**
  * Фото подключаются автоматически скриптом scripts/detect-photos.mjs (перед dev и build):
- * он находит файлы и создаёт оптимизированные WebP-копии в public/images/optimized/.
- * Чтобы заменить фото — положите файл с тем же именем и перезапустите dev/build.
+ * он находит файлы и создаёт WebP-превью в public/images/optimized/.
+ * Где какое фото показывается — lib/photo-placement.ts.
  */
 export type Photo = {
+  /** Имя файла без расширения в нижнем регистре (main-page, group-room, …). */
+  id: string;
   file: string;
-  /** Имя файла без расширения в нижнем регистре (main-page, image3, …). */
-  base: string;
   /** Крупная копия — для полноэкранного просмотра. */
   src: string;
   width: number;
@@ -18,20 +19,19 @@ export type Photo = {
   thumb: string;
   /** srcset из двух копий (пустой у логотипа). */
   srcSet: string;
+  /** CSS object-position для обрезки под карточку. */
+  focus: string;
 };
 
 type Generated = {
-  main: Photo | null;
-  about: Photo | null;
-  food: Photo | null;
-  logo: Photo | null;
-  gallery: Photo[];
+  logo: Omit<Photo, "focus"> | null;
+  photos: Omit<Photo, "focus">[];
 };
 
 const data = generated as Generated;
 
 /** Добавляет basePath (GitHub Pages по адресу репозитория) ко всем путям. */
-function withBase(photo: Photo | null | undefined): Photo | null {
+function withBase(photo: Omit<Photo, "focus"> | null | undefined): Photo | null {
   if (!photo) return null;
   const pre = (p: string) => (p ? `${BASE_PATH}${p}` : p);
   return {
@@ -43,11 +43,26 @@ function withBase(photo: Photo | null | undefined): Photo | null {
       .filter(Boolean)
       .map((part) => pre(part))
       .join(", "),
+    focus: PHOTO_FOCUS[photo.id] ?? "50% 50%",
   };
 }
 
-export const mainPhoto = withBase(data.main);
-export const aboutPhoto = withBase(data.about);
-export const foodPhoto = withBase(data.food);
+const all = data.photos.map((p) => withBase(p)!);
+const byId = new Map(all.map((p) => [p.id, p]));
+
+export const photoById = (id: string): Photo | null => byId.get(id) ?? null;
+const list = (ids: readonly string[]) => ids.map(photoById).filter((p): p is Photo => p !== null);
+
+export const mainPhoto = photoById(PLACEMENT.hero);
+export const aboutPhoto = photoById(PLACEMENT.about);
+export const foodPhoto = photoById(PLACEMENT.nutrition);
 export const logoPhoto = withBase(data.logo);
-export const galleryPhotos: Photo[] = data.gallery.map((p) => withBase(p)!);
+
+export const groupPhotos = list(PLACEMENT.groups);
+export const educationPhotos = list(PLACEMENT.education);
+export const clubPhotos = PLACEMENT.clubs.map(list);
+export const infrastructurePhotos = list(PLACEMENT.infrastructure);
+
+/** Галерея: все фотографии по одному разу — сначала в заданном порядке, затем новые. */
+const ordered = list(PLACEMENT.gallery);
+export const galleryPhotos: Photo[] = [...ordered, ...all.filter((p) => !ordered.includes(p))];

@@ -65,7 +65,7 @@ export function Nutrition() {
           {foodPhoto && (
             <Reveal className="overflow-hidden rounded-[2rem] border-[6px] border-white shadow-lift">
               <div className="aspect-[16/10] h-full">
-                <Photo photo={foodPhoto} alt={t.nutrition.photoAlt} sizes="(min-width: 1024px) 520px, 92vw" />
+                <Photo photo={foodPhoto} alt={t.photos[foodPhoto.id] ?? t.nutrition.photoAlt} position={foodPhoto.focus} sizes="(min-width: 1024px) 520px, 92vw" />
               </div>
             </Reveal>
           )}

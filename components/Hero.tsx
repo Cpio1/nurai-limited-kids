@@ -136,8 +136,8 @@ export function Hero() {
             </div>
             <div className="relative overflow-hidden rounded-[2.5rem] border-[6px] border-white bg-white shadow-lift sm:rounded-[3rem] sm:border-8">
               {mainPhoto ? (
-                <div className="aspect-[13/11]">
-                  <Photo photo={mainPhoto} alt={t.hero.photoAlt} priority sizes="(min-width: 1024px) 560px, 92vw" />
+                <div className="aspect-[16/10]">
+                  <Photo photo={mainPhoto} alt={t.photos[mainPhoto.id] ?? t.hero.photoAlt} priority position={mainPhoto.focus} sizes="(min-width: 1024px) 560px, 92vw" />
                 </div>
               ) : (
                 <KindergartenScene className="block h-auto w-full" />
@@ -148,10 +148,11 @@ export function Hero() {
             <FloatChip className="top-[8%] -left-1 sm:-left-3" delay={0.5} icon={<Heart className="size-4" fill="currentColor" aria-hidden="true" />} tone="text-berry-deep bg-berry-soft">
               {t.hero.chips.care}
             </FloatChip>
-            <FloatChip className="top-[44%] -right-1 sm:-right-3" delay={0.65} icon={<Sprout className="size-4" strokeWidth={2.6} aria-hidden="true" />} tone="text-leaf-deep bg-leaf-soft">
+            {/* На фото ярлычок «Развитие» опускаем на нижнюю рамку, чтобы он не закрывал детей */}
+            <FloatChip className={mainPhoto ? "-right-1 -bottom-3 sm:right-[6%]" : "top-[44%] -right-1 sm:-right-3"} delay={0.65} icon={<Sprout className="size-4" strokeWidth={2.6} aria-hidden="true" />} tone="text-leaf-deep bg-leaf-soft">
               {t.hero.chips.growth}
             </FloatChip>
-            <FloatChip className="-bottom-3 left-[10%]" delay={0.8} icon={<ShieldCheck className="size-4" strokeWidth={2.6} aria-hidden="true" />} tone="text-sky-deep bg-sky-soft">
+            <FloatChip className={mainPhoto ? "-bottom-3 left-0 sm:left-[6%]" : "-bottom-3 left-[10%]"} delay={0.8} icon={<ShieldCheck className="size-4" strokeWidth={2.6} aria-hidden="true" />} tone="text-sky-deep bg-sky-soft">
               {t.hero.chips.safety}
             </FloatChip>
           </motion.div>

@@ -1,9 +1,11 @@
 "use client";
 
 import { Bed, Check, Shirt, ToyBrick, Tent, Users } from "lucide-react";
+import { groupPhotos } from "@/lib/photos";
 import { GroupIllustration } from "./decor/GroupIcons";
 import { Cloud, Star } from "./decor/Shapes";
 import { useLanguage } from "./LanguageProvider";
+import { PhotoStrip } from "./PhotoStrip";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -59,7 +61,9 @@ export function Groups() {
 
         <Reveal delay={0.1} className="mt-6 rounded-[1.75rem] bg-white/80 p-5 shadow-soft ring-1 ring-white sm:p-6 lg:mt-8">
           <p className="text-center text-sm font-black tracking-wide text-sky-deep uppercase lg:text-left">{t.groups.inEach}</p>
-          <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Фото групповых помещений — рядом со списком на десктопе, лентой над ним на телефоне */}
+          <div className={groupPhotos.length ? "mt-3.5 flex flex-col-reverse gap-3 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-5" : "mt-3.5"}>
+          <ul className={`grid gap-2.5 sm:grid-cols-2 ${groupPhotos.length ? "" : "lg:grid-cols-4"}`}>
             {t.groups.features.map((f, i) => {
               const Icon = FEATURE_ICONS[i];
               return (
@@ -73,6 +77,8 @@ export function Groups() {
               );
             })}
           </ul>
+          <PhotoStrip photos={groupPhotos} bleed={false} height="h-[clamp(140px,22svh,170px)] lg:h-[150px]" />
+          </div>
         </Reveal>
       </div>
     </section>

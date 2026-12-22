@@ -1,7 +1,149 @@
 {
-  "main": null,
-  "about": null,
-  "food": null,
   "logo": null,
-  "gallery": []
+  "photos": [
+    {
+      "id": "autumn-crafts",
+      "file": "autumn-crafts.webp",
+      "src": "/images/gallery/autumn-crafts.webp",
+      "width": 1440,
+      "height": 811,
+      "thumb": "/images/optimized/gallery-autumn-crafts-sm.webp",
+      "srcSet": "/images/optimized/gallery-autumn-crafts-sm.webp 600w, /images/gallery/autumn-crafts.webp 1440w"
+    },
+    {
+      "id": "dance-performance",
+      "file": "dance-performance.webp",
+      "src": "/images/gallery/dance-performance.webp",
+      "width": 931,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-dance-performance-sm.webp",
+      "srcSet": "/images/optimized/gallery-dance-performance-sm.webp 600w, /images/gallery/dance-performance.webp 931w"
+    },
+    {
+      "id": "fine-motor-materials",
+      "file": "fine-motor-materials.webp",
+      "src": "/images/gallery/fine-motor-materials.webp",
+      "width": 810,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-fine-motor-materials-sm.webp",
+      "srcSet": "/images/optimized/gallery-fine-motor-materials-sm.webp 600w, /images/gallery/fine-motor-materials.webp 810w"
+    },
+    {
+      "id": "group-room-corner",
+      "file": "group-room-corner.webp",
+      "src": "/images/gallery/group-room-corner.webp",
+      "width": 720,
+      "height": 1280,
+      "thumb": "/images/optimized/gallery-group-room-corner-sm.webp",
+      "srcSet": "/images/optimized/gallery-group-room-corner-sm.webp 600w, /images/gallery/group-room-corner.webp 720w"
+    },
+    {
+      "id": "group-room",
+      "file": "group-room.webp",
+      "src": "/images/gallery/group-room.webp",
+      "width": 1440,
+      "height": 810,
+      "thumb": "/images/optimized/gallery-group-room-sm.webp",
+      "srcSet": "/images/optimized/gallery-group-room-sm.webp 600w, /images/gallery/group-room.webp 1440w"
+    },
+    {
+      "id": "head-office",
+      "file": "head-office.webp",
+      "src": "/images/gallery/head-office.webp",
+      "width": 810,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-head-office-sm.webp",
+      "srcSet": "/images/optimized/gallery-head-office-sm.webp 600w, /images/gallery/head-office.webp 810w"
+    },
+    {
+      "id": "learning-materials",
+      "file": "learning-materials.webp",
+      "src": "/images/gallery/learning-materials.webp",
+      "width": 810,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-learning-materials-sm.webp",
+      "srcSet": "/images/optimized/gallery-learning-materials-sm.webp 600w, /images/gallery/learning-materials.webp 810w"
+    },
+    {
+      "id": "locker-room",
+      "file": "locker-room.webp",
+      "src": "/images/gallery/locker-room.webp",
+      "width": 810,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-locker-room-sm.webp",
+      "srcSet": "/images/optimized/gallery-locker-room-sm.webp 600w, /images/gallery/locker-room.webp 810w"
+    },
+    {
+      "id": "logic-blocks",
+      "file": "logic-blocks.webp",
+      "src": "/images/gallery/logic-blocks.webp",
+      "width": 1440,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-logic-blocks-sm.webp",
+      "srcSet": "/images/optimized/gallery-logic-blocks-sm.webp 600w, /images/gallery/logic-blocks.webp 1440w"
+    },
+    {
+      "id": "main-page",
+      "file": "main-page.webp",
+      "src": "/images/gallery/main-page.webp",
+      "width": 1440,
+      "height": 810,
+      "thumb": "/images/optimized/gallery-main-page-sm.webp",
+      "srcSet": "/images/optimized/gallery-main-page-sm.webp 600w, /images/gallery/main-page.webp 1440w"
+    },
+    {
+      "id": "matching-game",
+      "file": "matching-game.webp",
+      "src": "/images/gallery/matching-game.webp",
+      "width": 1080,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-matching-game-sm.webp",
+      "srcSet": "/images/optimized/gallery-matching-game-sm.webp 600w, /images/gallery/matching-game.webp 1080w"
+    },
+    {
+      "id": "medical-room",
+      "file": "medical-room.webp",
+      "src": "/images/gallery/medical-room.webp",
+      "width": 1440,
+      "height": 1080,
+      "thumb": "/images/optimized/gallery-medical-room-sm.webp",
+      "srcSet": "/images/optimized/gallery-medical-room-sm.webp 600w, /images/gallery/medical-room.webp 1440w"
+    },
+    {
+      "id": "parents-corner",
+      "file": "parents-corner.webp",
+      "src": "/images/gallery/parents-corner.webp",
+      "width": 720,
+      "height": 1280,
+      "thumb": "/images/optimized/gallery-parents-corner-sm.webp",
+      "srcSet": "/images/optimized/gallery-parents-corner-sm.webp 600w, /images/gallery/parents-corner.webp 720w"
+    },
+    {
+      "id": "role-play",
+      "file": "role-play.webp",
+      "src": "/images/gallery/role-play.webp",
+      "width": 1080,
+      "height": 1440,
+      "thumb": "/images/optimized/gallery-role-play-sm.webp",
+      "srcSet": "/images/optimized/gallery-role-play-sm.webp 600w, /images/gallery/role-play.webp 1080w"
+    },
+    {
+      "id": "sports-equipment",
+      "file": "sports-equipment.webp",
+      "src": "/images/gallery/sports-equipment.webp",
+      "width": 720,
+      "height": 1280,
+      "thumb": "/images/optimized/gallery-sports-equipment-sm.webp",
+      "srcSet": "/images/optimized/gallery-sports-equipment-sm.webp 600w, /images/gallery/sports-equipment.webp 720w"
+    },
+    {
+      "id": "teaching-kits",
+      "file": "teaching-kits.webp",
+      "src": "/images/gallery/teaching-kits.webp",
+      "width": 1440,
+      "height": 810,
+      "thumb": "/images/optimized/gallery-teaching-kits-sm.webp",
+      "srcSet": "/images/optimized/gallery-teaching-kits-sm.webp 600w, /images/gallery/teaching-kits.webp 1440w"
+    }
+  ]
 }

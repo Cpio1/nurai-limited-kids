@@ -1,8 +1,10 @@
 "use client";
 
 import { BookOpen, Blocks, ChefHat, Dices, Drama, Fan, Flower2, Grid3x3, GraduationCap, Presentation, Puzzle, Ruler, Shapes } from "lucide-react";
+import { educationPhotos } from "@/lib/photos";
 import { Balloon, Sparkle, Star } from "./decor/Shapes";
 import { useLanguage } from "./LanguageProvider";
+import { PhotoStrip } from "./PhotoStrip";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -57,7 +59,9 @@ export function Education() {
           })}
         </ul>
 
-        <Reveal delay={0.05} className="mt-8 rounded-[2rem] bg-white p-5 shadow-soft sm:p-7 lg:mt-10">
+        <PhotoStrip photos={educationPhotos} className="mt-5 lg:mt-7" />
+
+        <Reveal delay={0.05} className="mt-5 rounded-[2rem] bg-white p-5 shadow-soft sm:p-7 lg:mt-7">
           <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:text-left">
             <h3 className="text-lg font-black text-ink sm:text-xl">{t.education.materialsTitle}</h3>
             <span aria-hidden="true" className="hidden h-1 flex-1 rounded-full bg-[repeating-linear-gradient(90deg,#ffd23f_0_10px,transparent_10px_18px)] sm:block" />

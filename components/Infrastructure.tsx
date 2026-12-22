@@ -1,8 +1,10 @@
 "use client";
 
 import { BedDouble, Building2, BriefcaseBusiness, Cctv, ChefHat, DoorOpen, Droplets, Shirt, Stethoscope, Tent, ToyBrick, Trees } from "lucide-react";
+import { infrastructurePhotos } from "@/lib/photos";
 import { Cloud, Sparkle } from "./decor/Shapes";
 import { useLanguage } from "./LanguageProvider";
+import { PhotoStrip } from "./PhotoStrip";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -64,6 +66,8 @@ export function Infrastructure() {
             <span className="mt-1 text-[15px] leading-snug font-bold">{t.about.stats[0].label}</span>
           </Reveal>
         </ul>
+
+        <PhotoStrip photos={infrastructurePhotos} className="mt-5 lg:mt-7" />
       </div>
     </section>
   );

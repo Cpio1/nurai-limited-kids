@@ -8,18 +8,29 @@ npm run dev     # http://localhost:3000
 npm run build   # статический сайт в out/
 ```
 
-## Как добавить фото
-Положите файлы в `public/images/` и перезапустите `npm run dev` / `npm run build` — скрипт `scripts/detect-photos.mjs` сам найдёт их и сделает оптимизированные WebP-копии.
+## Фотографии
+Все фото лежат в `public/images/gallery/` в формате WebP (длинная сторона ≤ 1440 px) — по одному файлу на снимок.
+Имя файла без расширения — id фото. Где какое фото показывается, задаётся в `lib/photo-placement.ts`,
+подписи на двух языках — в `lib/translations.ts` → `photos`.
 
-| Файл | Где появится |
+| Раздел | Фото |
 |---|---|
-| `public/images/main-page.jpg` | Главный экран (вместо иллюстрации) |
-| `public/images/main-page2.jpg` | «О нас» |
-| `public/images/food.jpg` | «Питание» |
-| `public/images/logo.png` | Логотип в шапке и подвале |
-| `public/images/gallery/*` | Галерея (с просмотром во весь экран) |
+| Главная | `main-page` |
+| О нас | `group-room` |
+| Группы | `group-room-corner`, `locker-room` |
+| Обучение и развитие | `role-play`, `matching-game`, `learning-materials`, `fine-motor-materials`, `teaching-kits` |
+| Кружки | `dance-performance`, `autumn-crafts`, `logic-blocks` |
+| Инфраструктура | `medical-room`, `head-office`, `sports-equipment` |
+| Питание | `food` — пока нет фото, показывается прежнее оформление |
+| Галерея | все фото по одному разу (порядок — `PLACEMENT.gallery`) |
 
-Пока фото нет, показываются иллюстрации и аккуратные заглушки. Сгенерированных фотографий детей на сайте нет.
+Как добавить новое фото:
+1. Положите JPG/PNG в `public/images/gallery/` (латиница, например `food.jpg`).
+2. Выполните `npm run photos:convert` — файл заменится WebP-копией (оригинал удаляется, чтобы не хранить дубликаты).
+3. При необходимости укажите его в `lib/photo-placement.ts` и добавьте подпись в `lib/translations.ts`. Без этого фото просто появится в конце галереи.
+
+Превью для карточек создаются автоматически перед `npm run dev` / `npm run build` в `public/images/optimized/` (папка в `.gitignore`).
+Логотип: `public/images/logo.png` (если файла нет, показывается встроенный знак).
 
 ## Кружки и дополнительные занятия
 Тексты — `lib/translations.ts` (`clubs.clubs` и `clubs.extra`), оформление карточек — `components/Clubs.tsx`.
