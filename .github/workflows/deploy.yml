@@ -32,16 +32,32 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
+      # Собственный домен (public/CNAME) — сайт работает от корня "/", без префикса /repo.
+      # Значение base_path из configure-pages на это не влияет: оно бывает "/repo",
+      # если домен ещё не подхвачен настройками Pages, и тогда CSS/JS отдают 404.
+      - name: Resolve base path
+        id: site
+        run: |
+          if [ -s public/CNAME ]; then
+            domain="$(tr -d ' \r\n' < public/CNAME)"
+            echo "base_path=" >> "$GITHUB_OUTPUT"
+            echo "site_url=https://${domain}" >> "$GITHUB_OUTPUT"
+            echo "Custom domain: ${domain} → base path \"\""
+          else
+            echo "base_path=${{ steps.pages.outputs.base_path }}" >> "$GITHUB_OUTPUT"
+            echo "site_url=${{ steps.pages.outputs.base_url }}" >> "$GITHUB_OUTPUT"
+            echo "No CNAME → base path \"${{ steps.pages.outputs.base_path }}\""
+          fi
+
       - name: Install dependencies
         run: npm ci
 
       - name: Build static site
         env:
           NEXT_TELEMETRY_DISABLED: 1
-          # Адрес репозитория (user.github.io/repo) → "/repo"; собственный домен или user.github.io → "".
-          # Так один и тот же код работает и на GitHub Pages, и на своём домене, и на Vercel.
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Собственный домен → ""; адрес репозитория (user.github.io/repo) без CNAME → "/repo".
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.site.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.site_url }}
         run: npm run build
 
       - name: Check artifact
@@ -49,6 +65,18 @@ jobs:
           test -f out/index.html
           test -f out/.nojekyll
           test -d out/_next/static
+          if [ -s public/CNAME ]; then
+            test -f out/CNAME
+            # Все ссылки на _next/static должны идти от корня и вести на существующие файлы.
+            if grep -oE '"/[^"/]+/_next/static/' out/index.html | head -1 | grep -q .; then
+              echo "::error::В index.html остался префикс перед /_next/static"; exit 1
+            fi
+          fi
+          missing=0
+          for f in $(grep -oE '/_next/static/[^"?\\]+' out/index.html | sort -u); do
+            [ -f "out$f" ] || { echo "::error::Нет файла out$f"; missing=1; }
+          done
+          exit $missing
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

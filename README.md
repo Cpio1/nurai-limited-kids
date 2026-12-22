@@ -52,3 +52,6 @@ npm run build   # статический сайт в out/
 ## Публикация
 - **Vercel** — импортировать репозиторий, настройки по умолчанию.
 - **GitHub Pages** — workflow `.github/workflows/deploy.yml` уже готов (Settings → Pages → Source: GitHub Actions).
+  Собственный домен задан в `public/CNAME` (`nurai-kidss.edu.kz`): пока этот файл есть, сайт собирается от корня `/`
+  без префикса `/nurai-limited-kids`. Тот же домен должен быть указан в Settings → Pages → Custom domain.
+  Если файл удалить, сайт соберётся для адреса `user.github.io/nurai-limited-kids`.
