@@ -38,7 +38,7 @@ npm run build   # статический сайт в out/
 файлы в `public/images/illustrations/`, лицензия рядом: `LICENSE-fluent-emoji.txt`.
 
 ## Документы
-Впишите ссылки (Google Drive, Облако Mail.ru и т.п.) в `lib/documents.ts`: заглушка сменится карточками.
+Все документы лежат в одной папке Google Drive. Ссылка на неё задаётся в `lib/documents.ts`.
 
 ## Контакты, WhatsApp, карта 2GIS, Instagram
 `lib/contacts.ts`:
